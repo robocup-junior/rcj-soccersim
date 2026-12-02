@@ -1,6 +1,6 @@
 import logging
 import os
-from datetime import datetime
+from datetime import datetime, timezone
 from math import ceil
 from pathlib import Path, PosixPath
 
@@ -30,7 +30,7 @@ def output_path(
     match_id: int,
     half_id: int,
 ) -> PosixPath:
-    now_str = datetime.utcnow().strftime("%Y%m%dT%H%M%S")
+    now_str = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S")
     team_blue = team_blue_id.replace(" ", "_")
     team_yellow = team_yellow_id.replace(" ", "_")
 
