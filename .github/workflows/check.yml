@@ -7,15 +7,15 @@ on:
     branches:
       - master
 jobs:
-  deploy:
+  check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-python@v2
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
         with:
-          python-version: 3.8
-      - run: pip install -r requirements/development.txt
-      - run: isort --check-only .
-      - run: black --check .
-      - run: flake8 .
-      - run: pytest --cov
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run isort --check-only .
+      - run: uv run black --check .
+      - run: uv run flake8 .
+      - run: uv run pytest --cov

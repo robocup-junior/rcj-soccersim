@@ -2,6 +2,8 @@
 *.swp
 .soccer.wbproj
 *.pyc
+.venv/
+.coverage
 reflog/
 docs/docs/site/
 x11docker/

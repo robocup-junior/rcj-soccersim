@@ -6,7 +6,7 @@ It's easy, you can set it up in about 10 minutes!
 
 ## Installation
 
-1. Install Python 3.7 (or higher) 64 bit from the [official website](https://www.python.org/downloads/) (please make sure it is version 3.7 or higher for Windows, and 3.8 or higher if installing on MacOS or Linux). On Windows, please make sure your Python is referenced in Windows PATH by selecting the option "Add Python 3.x to PATH" during the installation. Check out this great [installation guide](https://realpython.com/installing-python/) if you need some help!
+1. Install Python 3.14 (or higher) 64 bit from the [official website](https://www.python.org/downloads/). On Windows, please make sure your Python is referenced in Windows PATH by selecting the option "Add Python 3.14 to PATH" during the installation. Check out this great [installation guide](https://realpython.com/installing-python/) if you need some help!
 
 2. Download [Webots](https://www.cyberbotics.com/#download) from their official website. Currently, version R2025a is stable with the Soccer Simulator. You can find detailed installation procedure on the official [Webots Installation guide](https://cyberbotics.com/doc/guide/installation-procedure).
 

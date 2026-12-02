@@ -6,10 +6,12 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-python@v2
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
         with:
-          python-version: 3.x
-      - run: pip install mkdocs-material
-      - run: mkdocs gh-deploy --config-file docs/mkdocs.yml --force
+          enable-cache: true
+      - run: uv sync --locked --only-group docs
+      - run: uv run --no-sync mkdocs gh-deploy --config-file docs/mkdocs.yml --force

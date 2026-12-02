@@ -4,6 +4,9 @@
 
 * Features
   * [#143](https://github.com/robocup-junior/rcj-soccersim/pull/143) Update Webots from R2023b to R2025a
+* Other
+  * Update development tooling to Python 3.14 and manage dependencies with uv
+  * **BREAKING** Run Docker games on Python 3.14 with `numpy` 2.5.5 and `scipy` 1.18.1
 
 ## v2.2
 

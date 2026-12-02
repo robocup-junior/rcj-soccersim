@@ -1,28 +1,59 @@
+[project]
+name = "rcj-soccersim"
+version = "2.2"
+description = "Simulator for the RoboCupJunior Soccer competition"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.14"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "black",
+    "flake8",
+    "flake8-pyproject",
+    "isort",
+    "pre-commit",
+    "pytest",
+    "pytest-cov",
+]
+docs = [
+    "mkdocs-material",
+]
+robot = [
+    "numpy>=2.5.5",
+    "scipy>=1.18.1",
+]
+
+[tool.uv]
+package = false
+
+[tool.flake8]
+max-line-length = 79
+max-complexity = 8
+extend-exclude = [".venv", "venv", ".github", "docs/", "worlds/"]
+ignore = ["F403", "F405", "W503", "E402"]
+
 [tool.black]
 line-length = 79
-exclude = '''
+target-version = ["py314"]
+extend-exclude = '''
 (
     /(
-        .git
-     |  .github
+        .github
      |  docs
-     |  venv
      |  worlds
      )/
 )
 '''
 
 [tool.isort]
-skip_glob = '.git,.github,docs,venv,worlds'
-multi_line_output = 3
-include_trailing_comma = true
-force_grid_wrap = 0
-use_parentheses = true
-indent = 4
-length_sort = false
-default_section = 'THIRDPARTY'
-known_third_party = 'controller'
-known_first_party = 'referee,recorder'
+profile = "black"
+line_length = 79
+extend_skip_glob = [".github/*", "docs/*", "worlds/*"]
+default_section = "THIRDPARTY"
+known_third_party = ["controller"]
+known_first_party = ["referee", "recorder"]
 order_by_type = false
 atomic = true
 combine_as_imports = true
@@ -30,4 +61,3 @@ combine_star = true
 
 [tool.coverage.run]
 omit = ["controllers/rcj_soccer_referee_supervisor/referee/tests/*"]
-
