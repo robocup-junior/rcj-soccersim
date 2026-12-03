@@ -1,5 +1,5 @@
 import json
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 
@@ -33,8 +33,9 @@ class JSONLoggerHandler(EventHandler):
 
     def handle(self, referee, type: str, payload: Optional[dict] = None):
         matchtime = referee.match_time - referee.time
+        now = datetime.now(timezone.utc)
         data = {
-            "datetime": datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%S.%fZ"),
+            "datetime": now.strftime("%Y-%m-%dT%H:%M:%S.%fZ"),
             "matchtime": matchtime,
             "event": type,
         }

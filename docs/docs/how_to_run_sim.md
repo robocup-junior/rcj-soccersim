@@ -75,8 +75,11 @@ folder in the current directory is mapped to `/rcj-soccersim` in the
 container, on the following two the `RCJ_SIM_AUTO_MODE` and
 `RCJ_SIM_REC_FORMATS` environment variables are being set and on the last one
 the `worlds/soccer.wbt` world from the `rcj-soccersim` repository is executed
-in the Webex environment using the `run-in-docker.sh` script (also part of the
-very same repository).
+in the Webots environment using the `run-in-docker.sh` script (also part of the
+very same repository). Before starting Webots, the script uses
+[uv](https://docs.astral.sh/uv/) to install Python 3.14 along with the
+[supported external libraries](how_to_robot.md#supported-external-libraries)
+into the container, so an internet connection is required.
 
 ### Extracting the recorded output
 

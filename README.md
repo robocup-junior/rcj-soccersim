@@ -14,7 +14,7 @@ as well as a sample simulated team of robots with some basic strategy.
 
 ## Installation
 
-1. Install Python 3.7 (or higher) 64 bit from the [official website](https://www.python.org/downloads/) (please make sure it is version 3.7 or higher for Windows, and 3.8 or higher if installing on MacOS or Linux). On Windows, please make sure your Python is referenced in Windows PATH by selecting the option "Add Python 3.x to PATH" during the installation. Check out this great [installation guide](https://realpython.com/installing-python/) if you need some help!
+1. Install Python 3.14 (or higher) 64 bit from the [official website](https://www.python.org/downloads/). On Windows, please make sure your Python is referenced in Windows PATH by selecting the option "Add Python 3.14 to PATH" during the installation. Check out this great [installation guide](https://realpython.com/installing-python/) if you need some help!
 
 2. Download [Webots](https://www.cyberbotics.com/#download) from their official website. Currently, version R2025a is stable with the Soccer Simulator. You can find detailed installation procedure on the official [Webots Installation guide](https://cyberbotics.com/doc/guide/installation-procedure).
 
@@ -22,7 +22,7 @@ as well as a sample simulated team of robots with some basic strategy.
 
         git clone https://github.com/robocup-junior/rcj-soccersim.git
 
-4. Finally, run Webots, go to `Tools > Preferences > Python command` and set it to `python` or `python3` to point Webots to Python 3. Depending on your system, the reference to Python 3 can be via the command `python` or `python3`. More information on how to configure Webots to work with Python can be found [here](https://cyberbotics.com/doc/guide/using-python).
+4. Finally, run Webots, go to `Tools > Preferences > Python command` and set it to `python` or `python3` to point Webots to Python 3. Depending on your system, the reference to Python 3 can be via the command `python` or `python3`. More information on how to configure Webots to work with Python can be found [here](https://cyberbotics.com/doc/guide/using-python). On macOS, set it to the absolute path of your Python 3.14 interpreter instead (you can find it by running `which python3.14` in the Terminal, e.g. `/Library/Frameworks/Python.framework/Versions/3.14/bin/python3.14`). When Webots is started from Finder or the Dock, it only looks for older Python versions (3.7 to 3.11) behind `python` or `python3`, so it would either fail with "Python was not found" or run the controllers with an older Python.
 
 ## Running Soccer Sim
 
@@ -54,24 +54,25 @@ with `black` and `isort`, and `flake8` issues are fixed.
 
 To do so, follow these steps:
 
-1. Create virtualenv `python3 -m venv venv`
-2. Install `pip-tools` by running `pip install pip-tools`
-3. Install development modules `pip-sync requirements/development.txt`
-4. Setup pre-commit hook `pre-commit install`. This hook will not allow you to
-commit in case one of the checkers raises an error.
-5. In order format the code, run the formatters in this order
-    * `isort .`
-    * `black .`
-6. Manually fix error raised by `flake8 .`
+1. Install [uv](https://docs.astral.sh/uv/getting-started/installation/)
+2. Install Python 3.14 and development modules `uv sync`
+3. Setup pre-commit hook `uv run pre-commit install`.
+This hook will not allow you to commit in case one of the checkers raises an
+error.
+4. In order format the code, run the formatters in this order
+    * `uv run isort .`
+    * `uv run black .`
+5. Manually fix error raised by `uv run flake8 .`
+6. Run tests with `uv run pytest`
 
 ### Updating dependencies
 
-Dependencies for development are managed by pip-tools. To compile current
-dependencies run
+Dependencies for development are managed by uv in `pyproject.toml` and pinned
+in `uv.lock`. To add a dependency run
 
 ```bash
-$ pip-compile -o requirements/development.txt requirements/development.in
+$ uv add --dev <package>
 ```
 
-In order to update dependencies, use `--upgrade` switch.
+In order to update all dependencies, run `uv lock --upgrade`.
 

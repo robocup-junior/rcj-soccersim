@@ -347,5 +347,8 @@ Furthermore, to make the computations easier, the Soccer Sim environment
 supports the following two Python libraries that are normally used for what's
 called "scientific computing":
 
-- [`numpy`](https://numpy.org/doc/stable/) *(version 1.20.2)*
-- [`scipy`](https://docs.scipy.org/doc/scipy/reference/) *(version 1.6.3)*
+- [`numpy`](https://numpy.org/doc/stable/) *(version 2.5.5)*
+- [`scipy`](https://docs.scipy.org/doc/scipy/reference/) *(version 1.18.1)*
+
+These are the versions locked in the `robot` dependency group of
+`pyproject.toml`. To install them locally, run `uv sync --group robot`.
