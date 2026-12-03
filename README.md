@@ -22,7 +22,7 @@ as well as a sample simulated team of robots with some basic strategy.
 
         git clone https://github.com/robocup-junior/rcj-soccersim.git
 
-4. Finally, run Webots, go to `Tools > Preferences > Python command` and set it to `python` or `python3` to point Webots to Python 3. Depending on your system, the reference to Python 3 can be via the command `python` or `python3`. More information on how to configure Webots to work with Python can be found [here](https://cyberbotics.com/doc/guide/using-python).
+4. Finally, run Webots, go to `Tools > Preferences > Python command` and set it to `python` or `python3` to point Webots to Python 3. Depending on your system, the reference to Python 3 can be via the command `python` or `python3`. More information on how to configure Webots to work with Python can be found [here](https://cyberbotics.com/doc/guide/using-python). On macOS, set it to the absolute path of your Python 3.14 interpreter instead (you can find it by running `which python3.14` in the Terminal, e.g. `/Library/Frameworks/Python.framework/Versions/3.14/bin/python3.14`). When Webots is started from Finder or the Dock, it only looks for older Python versions (3.7 to 3.11) behind `python` or `python3`, so it would either fail with "Python was not found" or run the controllers with an older Python.
 
 ## Running Soccer Sim
 
