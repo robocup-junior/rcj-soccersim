@@ -1,4 +1,4 @@
-#VRML_SIM R2025a utf8
+#VRML_SIM R2027a utf8
 
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2022b/projects/objects/backgrounds/protos/TexturedBackground.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2022b/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
@@ -1240,7 +1240,7 @@ DEF Y1 Robot {
       ]
       endPoint Solid {
         translation 0 -0.045 -0.0176
-        rotation -5.723999685881397e-11 5.723978660495155e-11 -1 1.5708
+        rotation -6.604615022170843e-11 6.604590762109795e-11 -1 1.5708
         children [
           Pose {
             rotation -0.5771969549958951 0.5776567755050862 -0.5771969549958951 2.0939354039397986
@@ -1287,7 +1287,7 @@ DEF Y1 Robot {
       ]
       endPoint Solid {
         translation 0 0.045 -0.0176
-        rotation -5.5993618890177544e-11 5.5993413214508636e-11 -1 1.5708
+        rotation -6.46080217963587e-11 6.460778447827919e-11 -1 1.5708
         children [
           Pose {
             rotation -0.5771969549958951 0.5776567755050862 -0.5771969549958951 2.0939354039397986
@@ -1499,7 +1499,7 @@ DEF Y2 Robot {
       ]
       endPoint Solid {
         translation 0 -0.045 -0.0176
-        rotation -4.7464909864998793e-11 4.7464735516969856e-11 -1 1.5708
+        rotation -5.6094893476816746e-11 5.60946874291462e-11 -1 1.5708
         children [
           Pose {
             rotation -0.5771969549958951 0.5776567755050862 -0.5771969549958951 2.0939354039397986
@@ -1546,7 +1546,7 @@ DEF Y2 Robot {
       ]
       endPoint Solid {
         translation 0 0.045 -0.0176
-        rotation -4.801572408043908e-11 4.801554770916028e-11 -1 1.5708
+        rotation -5.6745855731428e-11 5.6745647292643976e-11 -1 1.5708
         children [
           Pose {
             rotation -0.5771969549958951 0.5776567755050862 -0.5771969549958951 2.0939354039397986
@@ -1758,7 +1758,7 @@ DEF Y3 Robot {
       ]
       endPoint Solid {
         translation 0 -0.045 -0.0176
-        rotation 3.5870417747219114e-11 -3.587028598805958e-11 -1 1.5708
+        rotation 4.2392311883077134e-11 -4.239215616770678e-11 -1 1.5708
         children [
           Pose {
             rotation -0.5771969549958951 0.5776567755050862 -0.5771969549958951 2.0939354039397986
@@ -1805,7 +1805,7 @@ DEF Y3 Robot {
       ]
       endPoint Solid {
         translation 0 0.045 -0.0176
-        rotation 3.582645291544395e-11 -3.582632131777597e-11 -1 1.5708
+        rotation 4.234035344552467e-11 -4.234019792100797e-11 -1 1.5708
         children [
           Pose {
             rotation -0.5771969549958951 0.5776567755050862 -0.5771969549958951 2.0939354039397986
