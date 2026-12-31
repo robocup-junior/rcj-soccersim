@@ -45,6 +45,9 @@ class RCJSoccerSupervisor(Supervisor):
 
             self.robot_reset_physics[robot] = 0
 
+        # X position shared by the name and the score of the blue team
+        self.blue_label_x = 0.92
+
     def check_reset_physics_counters(self):
         # HACK(Richo): Workaround for the following issue
         # https://github.com/RoboCupJuniorTC/rcj-soccersim/issues/130
@@ -232,10 +235,15 @@ class RCJSoccerSupervisor(Supervisor):
             team_name_blue (str): name of the blue team
             team_name_yellow (str): name of the yellow team
         """
+        # The rendered width of a label depends on its glyphs and on the aspect
+        # ratio of the 3D view, so the name cannot be reliably right-aligned.
+        # Let the score start at the same position as the name instead.
+        self.blue_label_x = 0.92 - (len(team_name_blue) * 0.01)
+
         self.setLabel(
             LabelIDs.BLUE_TEAM.value,
             team_name_blue,
-            0.92 - (len(team_name_blue) * 0.01),  # X position
+            self.blue_label_x,  # X position
             0.05,  # Y position
             0.1,  # Size
             0x0000FF,  # Color
@@ -265,7 +273,7 @@ class RCJSoccerSupervisor(Supervisor):
         self.setLabel(
             LabelIDs.BLUE_SCORE.value,
             str(blue),
-            0.92,  # X position
+            self.blue_label_x,  # X position
             0.01,  # Y position
             0.1,  # Size
             0x0000FF,  # Color
